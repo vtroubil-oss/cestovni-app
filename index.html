@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>Plánovač cest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🌍 Plánovač cest</h1>
+    <p>Vyplň základní údaje a nech si navrhnout cestu snů.</p>
+    <form id="travelForm">
+      <label for="who">Kdo cestuje:</label>
+      <input type="text" id="who" name="who" required>
+
+      <label for="where">Kam chceš jet:</label>
+      <input type="text" id="where" name="where" required>
+
+      <label for="when">Kdy:</label>
+      <input type="date" id="when" name="when" required>
+
+      <button type="submit">Naplánuj cestu</button>
+    </form>
+    <div id="result"></div>
+  </div>
+
+  <!-- Vložený JavaScript -->
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('travelForm');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const who = document.getElementById('who').value;
+          const where = document.getElementById('where').value;
+          const when = document.getElementById('when').value;
+
+          const result = `
+            <h2>📋 Návrh cesty</h2>
+            <p><strong>Cestující:</strong> ${who}</p>
+            <p><strong>Destinace:</strong> ${where}</p>
+            <p><strong>Termín:</strong> ${when}</p>
+            <p>Brzy ti navrhneme konkrétní plán!</p>
+          `;
+          document.getElementById('result').innerHTML = result;
+        });
+      }
+    });
+  </script>
+</body>
+</html>
